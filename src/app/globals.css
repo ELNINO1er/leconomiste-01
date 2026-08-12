@@ -1,26 +1,287 @@
 @import "tailwindcss";
 
+/* ============================================================
+   L'Économiste — Design System
+   Palette : Rouge #C4001D · Blanc · Gris clair #F5F5F5 · Noir #1A1A1A
+   ============================================================ */
+
+@theme {
+  /* Brand */
+  --color-brand: #c4001d;
+  --color-brand-dark: #9c0017;
+  --color-brand-light: #e63450;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #3a3a3a;
+  --color-paper: #ffffff;
+  --color-mist: #f5f5f5;
+  --color-mist-200: #ececec;
+  --color-line: #e4e4e4;
+  --color-muted: #6b6b6b;
+
+  /* Typography */
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii & shadows */
+  --radius-card: 4px;
+  --shadow-soft: 0 1px 2px rgba(26, 26, 26, 0.04), 0 8px 24px -12px rgba(26, 26, 26, 0.12);
+  --shadow-lift: 0 12px 40px -16px rgba(26, 26, 26, 0.28);
+
+  /* Layout */
+  --container-page: 1320px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* Editorial headline family */
+.font-headline {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Kicker / eyebrow label */
+.kicker {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+/* Thin top accent used on section blocks */
+.rule-accent {
+  position: relative;
+}
+.rule-accent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--color-brand);
+}
+
+/* Page container */
+.container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+/* Underline-on-hover link */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-out-expo);
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Card image zoom on hover of parent .group */
+.img-zoom {
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+/* Line clamp helpers */
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Scroll-reveal (progressive apparition).
+   Only hidden when JS is available (html.js) so content never stays
+   invisible without JavaScript or if the observer never fires. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Breaking-news ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 38s linear infinite;
+}
+.ticker-track:hover .animate-ticker {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing live dot */
+@keyframes livepulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.live-dot {
+  animation: livepulse 1.4s ease-in-out infinite;
+}
+
+/* Article rich text */
+.prose-article {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.78;
+  color: #232323;
+}
+.prose-article p {
+  margin-block: 1.35rem;
+}
+.prose-article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 2.6rem;
+  margin-bottom: 0.8rem;
+  color: var(--color-ink);
+}
+.prose-article h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+.prose-article blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--color-ink);
+  border-left: 3px solid var(--color-brand);
+  padding-left: 1.4rem;
+  margin: 2.2rem 0;
+}
+.prose-article a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-article strong {
+  font-weight: 700;
+}
+
+/* Focus ring for accessibility */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbar (horizontal nav rails) */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar (desktop) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+    border-radius: 999px;
+    border: 3px solid #fff;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-brand); }
+}
+
+/* Swiper overrides */
+.hero-swiper .swiper-pagination-bullet {
+  width: 26px;
+  height: 3px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.45);
+  opacity: 1;
+  transition: background 0.3s;
+}
+.hero-swiper .swiper-pagination-bullet-active {
+  background: var(--color-brand);
 }
